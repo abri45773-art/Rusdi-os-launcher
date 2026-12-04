@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#05010f">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Rusdi OS">
@@ -143,17 +144,23 @@
       <div class="cc-tile cc-rotate"><span>🔄</span><small>Rotate</small></div>
       <div class="cc-tile cc-brightness" style="grid-column:span 2;grid-row:span 2">
         <span>☀️</span><small>Brightness</small>
-        <input type="range" min="0" max="100" value="80">
+        <input id="cc-brightness" type="range" min="0" max="100" value="80">
       </div>
       <div class="cc-tile cc-volume" style="grid-column:span 2;grid-row:span 2">
         <span>🔊</span><small>Volume</small>
-        <input type="range" min="0" max="100" value="60">
+        <input id="cc-volume" type="range" min="0" max="100" value="60">
       </div>
     </div>
   </div>
 
   <!-- Context / long-press menu -->
   <div id="context-menu" class="hidden"></div>
+
+  <!-- Brightness dimmer (Control Center) -->
+  <div id="screen-dim"></div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="hidden"></div>
 
   <script src="js/wm.js"></script>
   <script src="js/apps.js"></script>
