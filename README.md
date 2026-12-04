@@ -57,7 +57,7 @@ Lalu buka `http://localhost:8080`. Bisa juga lewat npm: `npm run serve`.
 ### Android (APK)
 
 1. Buka halaman [Releases](../../releases).
-2. Unduh file **`Rusdi-os-launcher.apk`** dari release terbaru.
+2. Unduh file **`Rusdi-os-launcher.apk`** dari release terbaru (tautan unduh langsung tertulis di catatan rilis; salinannya juga ada di [`releases/Rusdi-os-launcher.apk`](releases/Rusdi-os-launcher.apk)).
 3. Buka file tersebut di HP, lalu izinkan **Install dari sumber tidak dikenal** jika diminta.
 4. Setelah terpasang, tekan tombol Home dan pilih **Rusdi OS Launcher** sebagai launcher default jika ingin.
 
