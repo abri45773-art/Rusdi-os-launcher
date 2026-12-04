@@ -87,7 +87,11 @@ const APPS = {
         </div>
       `;
       el.querySelectorAll('.br-bookmark').forEach(b => {
-        b.onclick = () => window.open(b.dataset.url, '_blank');
+        b.onclick = () => {
+          const url = b.dataset.url;
+          if (window.RusdiNative && window.RusdiNative.openUrl) window.RusdiNative.openUrl(url);
+          else window.open(url, '_blank');
+        };
       });
     }
   },
@@ -245,10 +249,10 @@ const APPS = {
   notes: {
     name: 'Catatan', icon: '🗒️', glow: 'glow-gold', gradient: 'gradient-3',
     render: (el) => {
-      let notes = JSON.parse(localStorage.getItem('rusdi-notes') || '[]');
+      let notes = Store.getJSON('rusdi-notes', []);
       if (!notes.length) notes = [{ id: 1, title: 'Catatan Astronot', body: 'Jangan lupa bawa oksigen! 🚀' }];
       let activeId = notes[0].id;
-      const save = () => localStorage.setItem('rusdi-notes', JSON.stringify(notes));
+      const save = () => Store.set('rusdi-notes', JSON.stringify(notes));
       const render = () => {
         const active = notes.find(n => n.id === activeId) || notes[0];
         el.innerHTML = `
@@ -360,7 +364,7 @@ const APPS = {
   settings: {
     name: 'Pengaturan', icon: '⚙️', glow: 'glow-purple', gradient: 'gradient-6',
     render: (el) => {
-      const saved = JSON.parse(localStorage.getItem('rusdi-settings') || '{}');
+      const saved = Store.getJSON('rusdi-settings', {});
       const wps = [
         'linear-gradient(135deg,#05010f,#1a0a3e,#4c1d95)',
         'linear-gradient(135deg,#0a0524,#064e3b)',
@@ -394,7 +398,10 @@ const APPS = {
           render(); save();
         });
       };
-      const save = () => localStorage.setItem('rusdi-settings', JSON.stringify(s));
+      const save = () => {
+        const prev = Store.getJSON('rusdi-settings', {});
+        Store.set('rusdi-settings', JSON.stringify({ ...prev, ...s }));
+      };
       render();
     }
   },

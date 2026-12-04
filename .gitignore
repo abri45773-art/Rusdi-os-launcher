@@ -12,3 +12,13 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+# Output build lokal
+dist/
+
+# APK yang dilampirkan untuk unduhan rilis (kecuali folder releases/)
+!releases/*.apk
+
+# Build & toolchain lokal
+build/
+.toolchain/

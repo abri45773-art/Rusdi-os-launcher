@@ -1,16 +1,23 @@
 {
   "name": "rusdi-os-launcher",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Launcher bertema luar angkasa untuk Android & iOS",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
+    "apk": "node scripts/build-apk.mjs",
+    "apk:toolchain": "node scripts/fetch-toolchain.mjs",
+    "serve": "cd rusdi-jmk48 && python3 -m http.server 8080",
     "cap:add": "cap add android",
-    "cap:sync": "cap sync android"
+    "cap:sync": "cap sync android",
+    "android:prepare": "node scripts/prepare-android.mjs",
+    "android:build": "npm run android:prepare && cap sync android && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.10",
-    "@capacitor/core": "^7.6.10"
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.6.10",
+    "@capacitor/status-bar": "^7.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.6.10"
